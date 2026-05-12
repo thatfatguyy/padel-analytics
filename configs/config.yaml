@@ -1,0 +1,26 @@
+# Tuned for: overhead padel security cam, 1920x1080, 25fps
+model:
+  weights: "yolov8n.pt"
+  confidence: 0.35
+  iou_threshold: 0.45
+  device: "auto"
+  classes:
+    person: 0
+
+video:
+  frame_skip: 1    # Every frame — required for ball tracking continuity
+
+ball_detector:
+  diff_threshold: 20      # Lower = more sensitive to motion
+                           # RAISE to 25-30 if too many false detections
+                           # LOWER to 15 if ball keeps being missed
+  bg_history: 100
+  warmup_frames: 60       # Feed this many frames before processing
+
+shot_classifier:
+  min_trajectory_frames: 6
+  velocity_change_threshold: 2.0
+  cooldown_seconds: 1.0
+  min_shot_speed_px: 12      # px/frame minimum — LOWER to 6 if missing shots
+  max_player_ball_dist_px: 220
+  debug: true
